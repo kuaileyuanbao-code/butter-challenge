@@ -2,6 +2,13 @@
 
 前端由新的 GitHub Pages 仓库托管。在现有腾讯云 CloudBase 环境添加专用 HTTP 云函数、路由和文档型数据库集合。函数负责保存并校验成绩。
 
+## 当前部署
+
+- [公开游戏](https://kuaileyuanbao-code.github.io/butter-challenge/)和[源码仓库](https://github.com/kuaileyuanbao-code/butter-challenge)。前端改动推到 `main` 后，运行 **Publish Butter Challenge** 工作流发布。
+- 后端为现有环境中的 `butter-api`，通过 `/butter` 对外提供接口。[服务健康检查](https://kuaileyuanbao-1-d3fyvgay17a93790-1440479997.ap-shanghai.app.tcloudbase.com/butter/api/health)。
+- [管理后台](https://kuaileyuanbao-code.github.io/butter-challenge/admin.html)使用 `butter-api` 的 `ADMIN_TOKEN` 鉴权。可在腾讯云控制台查看该函数的环境变量。
+- 截至 2026-12-01，现有环境的免费体验有效至 2027-06-05，超量后付费关闭。默认网关域名由腾讯云提供用于测试，长期运营可按需更换。[腾讯云 HTTP 访问服务说明](https://cloud.tencent.com/document/product/876/130728)。
+
 ## 费用和账号
 
 可以复用圣诞树所在环境。两个游戏使用不同的集合、函数和路径，共享该环境的用量额度。本机仍可用 SQLite 免费试玩。
