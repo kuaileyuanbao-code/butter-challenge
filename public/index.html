@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf5">
+<meta name="description" content="让黄油滑过锅底，挑战三口锅的最快用时。">
+<link rel="icon" href="./favicon.png" type="image/png">
+<link rel="stylesheet" href="./app.css">
+<title>平底锅黄油挑战</title>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar" id="site-header">
+    <button class="brand" data-action="home" aria-label="平底锅黄油挑战首页"><span class="brand-icon" aria-hidden="true"></span><span>平底锅黄油挑战</span></button>
+    <nav aria-label="主导航">
+      <button class="plain" data-action="help">玩法</button>
+      <button class="plain" data-action="rank">排行榜</button>
+    </nav>
+  </header>
+
+  <main class="view home" id="home">
+    <section class="hero">
+      <div class="preview-frame" id="preview-frame">
+        <div id="preview-host" class="canvas-host"></div>
+      </div>
+      <div class="hero-copy">
+        <h1>铺满三口锅</h1>
+        <p class="intro">倾斜平底锅，让黄油滑过每一处锅底。</p>
+        <ol class="pan-list" aria-label="关卡顺序">
+          <li><span class="pan-icon pan-circle" aria-hidden="true"></span>圆形</li>
+          <li><span class="pan-icon pan-square" aria-hidden="true"></span>方形</li>
+          <li><span class="pan-icon pan-heart" aria-hidden="true">♥</span>爱心</li>
+        </ol>
+        <form id="welcome-form">
+          <label for="nickname" class="small-label">给自己取个昵称</label>
+          <input class="nickname-input" id="nickname" name="nickname" autocomplete="off" maxlength="80" placeholder="输入昵称" required>
+          <button class="primary start-button" type="submit"><span class="play-icon" aria-hidden="true"></span>开始挑战</button>
+        </form>
+        <div id="welcome-player" hidden>
+          <button class="primary start-button" data-action="play"><span class="play-icon" aria-hidden="true"></span>开始挑战</button>
+          <div class="identity"><span id="home-name"></span><button class="plain" data-action="profile">切换或改名</button></div>
+        </div>
+        <p class="form-error" id="home-error" role="status"></p>
+      </div>
+    </section>
+    <section class="stats" aria-label="全站挑战统计">
+      <div><span class="stat-label">累计参与人数</span><strong id="stat-players">—</strong></div>
+      <div><span class="stat-label">累计挑战次数</span><strong id="stat-challenges">—</strong></div>
+      <div><span class="stat-label">全站最快纪录</span><strong id="stat-fastest">—</strong></div>
+    </section>
+  </main>
+
+  <main class="view game" id="game" hidden>
+    <div class="game-card">
+      <div class="game-stage" id="game-stage">
+        <div id="game-host" class="canvas-host"></div>
+        <div class="game-hud">
+          <button class="hud-button" data-action="game-menu" aria-label="挑战菜单"><span class="menu-icon" aria-hidden="true"></span></button>
+          <div class="timer-block"><p id="level">圆形锅 · 1 / 3</p><strong id="timer">0.00</strong></div>
+          <button class="hud-button" id="gyro-button" data-action="gyro" aria-label="开启重力感应" title="重力感应" aria-pressed="false"><span class="tilt-icon" aria-hidden="true"></span></button>
+        </div>
+        <div class="game-flash" id="flash"></div>
+        <div class="game-caption">
+          <p class="game-notice" id="game-notice" role="status"></p>
+          <div class="coverage">
+            <div><span>锅底覆盖</span><strong id="percent">0%</strong></div>
+            <progress id="progress" max="100" value="0" aria-label="锅底覆盖率"></progress>
+          </div>
+        </div>
+        <div class="game-recovery" id="game-recovery" hidden>
+          <h2 id="recovery-title"></h2><p id="recovery-text"></p>
+          <div class="actions">
+            <button class="primary" id="retry-submit" data-action="retry-submit">重试提交</button>
+            <button class="outline" data-action="home">返回首页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <main class="view board content-card" id="board" hidden>
+    <button class="plain back" data-action="board-back">‹ 返回</button>
+    <div class="page-title"><h1>排行榜</h1></div>
+    <div class="tabs" id="board-tabs" role="group" aria-label="榜单类型">
+      <button data-board="total" aria-pressed="true">总榜</button><button data-board="circle" aria-pressed="false">圆形锅</button>
+      <button data-board="square" aria-pressed="false">方形锅</button><button data-board="heart" aria-pressed="false">爱心锅</button>
+    </div>
+    <p id="my-rank" class="my-rank" role="status"></p>
+    <table class="data-table"><thead><tr><th scope="col">排名</th><th scope="col">玩家</th><th scope="col">最佳用时</th></tr></thead><tbody id="rank-rows"></tbody></table>
+    <div class="pagination"><button class="outline compact" id="prev-page" data-action="prev-page">上一页</button><span id="page-label"></span><button class="outline compact" id="next-page" data-action="next-page">下一页</button></div>
+  </main>
+  <main class="view results content-card" id="results" hidden>
+    <div class="page-title"><h1>挑战结算</h1></div>
+    <div class="finish-banner"><div class="result-label"><span id="result-name"></span><p id="result-celebration"></p></div><strong id="result-time"></strong></div>
+    <p class="form-error" id="result-error" role="status"></p>
+    <table class="data-table result-table">
+      <thead><tr><th scope="col">项目</th><th scope="col">本次</th><th scope="col">个人最佳</th><th scope="col">全站排名</th></tr></thead><tbody id="result-rows"></tbody>
+    </table>
+    <div class="actions result-actions"><button class="primary" data-action="play">再次挑战</button><button class="outline" data-action="rank">查看排行榜</button><button class="outline" data-action="share">分享成绩</button><button class="plain" data-action="home">返回首页</button></div>
+  </main>
+  <footer id="footer"><button class="plain" data-action="sound" id="sound-button" aria-pressed="false">声音开启</button></footer>
+</div>
+<dialog id="dialog">
+  <div class="dialog-top"><h2 id="dialog-title"></h2><button class="hud-button" data-action="close-dialog" aria-label="关闭">×</button></div>
+  <div id="dialog-content"></div>
+</dialog>
+<template id="help-template">
+  <p>把一块黄油铺满圆形、方形、爱心三口锅。每关第一次有效倾斜开始计时，换锅停表。</p>
+  <ul class="instructions">
+    <li><strong>触屏或鼠标</strong> 按住画面并拖动，拖得越远，锅倾斜越明显。松手恢复水平。</li>
+    <li><strong>方向键</strong> 按住方向键，可组合成斜向。</li>
+    <li><strong>重力感应</strong> 点击右上角按钮，用当前握持角度校准，然后倾斜手机。</li>
+    <li><strong>快速铺满</strong> 黄油滑得越远，块头越小，留下的新油膜也越窄。趁油膜宽时先铺锅边和大块空白，最后找亮斑补漏。</li>
+  </ul>
+  <p class="subtle">操作中离开页面或刷新会结束当次挑战，已经提交的分关成绩会保留。</p>
+</template>
+<template id="profile-template">
+  <form id="rename-form">
+    <label class="small-label" for="rename">修改昵称</label><input id="rename" class="nickname-input" maxlength="80" required>
+    <button class="primary" type="submit">保存昵称</button>
+  </form>
+  <div class="profiles"><h3>切换玩家</h3><div id="profile-options"></div></div>
+  <form id="new-player-form">
+    <label class="small-label" for="new-nickname">加入新玩家</label><input id="new-nickname" class="nickname-input" maxlength="80" placeholder="输入新昵称" required>
+    <button class="outline" type="submit">创建并切换</button>
+  </form>
+  <p id="profile-error" class="form-error" role="status"></p>
+</template>
+<template id="menu-template">
+  <div class="menu-items">
+    <button class="primary" data-action="close-dialog">继续挑战</button>
+    <button class="outline" data-action="sound">切换声音</button>
+    <button class="outline" data-action="calibrate">重新校准重力感应</button>
+    <button class="outline" data-action="rank">结束挑战并看排行榜</button>
+    <button class="plain" data-action="home">结束挑战并返回首页</button>
+  </div>
+  <p class="subtle">挑战进行中打开菜单时计时继续。</p>
+</template>
+</body>
+</html>
+

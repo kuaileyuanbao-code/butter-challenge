@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄油小厨房 · 后台</title><link rel="icon" href="./favicon.png"><link rel="stylesheet" href="./app.css"><script type="module" src="./admin.js"></script></head>
+<body class="admin"><main class="view content-card">
+<a class="plain back" href="./">‹ 游戏首页</a><div class="page-title"><h1>管理后台</h1></div>
+<form id="admin-login"><label class="small-label" for="key">管理员凭证</label><input class="nickname-input" id="key" type="password" required autocomplete="off"><button class="primary" type="submit">登录</button></form>
+<section id="controls" hidden>
+<div class="actions"><button class="outline" id="players">查看玩家</button><button class="outline" id="scores">查看成绩</button><button class="outline" id="backup">下载备份</button><button class="plain" id="logout">退出</button></div>
+<form id="search-players"><label class="small-label" for="search-name">昵称搜索</label><input class="nickname-input" id="search-name"><button class="outline" type="submit">搜索</button></form>
+<table class="data-table"><thead id="admin-head"></thead><tbody id="admin-rows"></tbody></table>
+<div class="pagination"><button class="outline compact" id="admin-prev">上一页</button><span id="admin-page"></span><button class="outline compact" id="admin-next">下一页</button></div>
+</section>
+<p role="status" class="form-error" id="admin-status"></p>
+</main></body></html>
